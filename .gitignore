@@ -1,0 +1,19 @@
+# === Data de ejecución y dependencias (NO versionar) ===
+
+# Base de datos interna del contenedor de Mantis (incluye mysql.sock, binarios, etc.)
+Proyecto_QA/mantis/db_data/
+
+# Entorno virtual de Python y cachés
+Proyecto_QA/selenium-tests/venv/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+
+# La aplicación OWASP Juice Shop tiene su propio repositorio y node_modules (enorme)
+juice-shop/
+
+# Lockfile huérfano de la raíz
+package-lock.json
+
+# Archivos temporales de Office
+~$*

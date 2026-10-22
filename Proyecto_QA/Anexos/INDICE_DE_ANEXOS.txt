@@ -1,0 +1,30 @@
+ÍNDICE DE ANEXOS
+Proyecto de Calidad y Pruebas de Software — OWASP Juice Shop (módulos Login y Carrito)
+========================================================================================
+
+ANEXO A — Documentación de pruebas ISO/IEC/IEEE 29119-3
+  Archivo: ../Anexo_A_Plantilla_29119_Login_Carrito.docx
+  Contiene: Plan de pruebas, diseño, casos de prueba (TC-LOG-001..006 y TC-CAR-001..007),
+  procedimiento, registro de ejecución (Test Execution Log) e informe resumen.
+
+ANEXO B — Reporte de defectos (Mantis)
+  Archivo: Anexo_B_Defectos_Mantis.csv
+  Contiene: exportación del defecto DEF-LOG-005 registrado en Mantis Bug Tracker.
+
+ANEXO C — Código de automatización (Selenium + pytest)
+  Carpeta: Anexo_C_Codigo_Selenium/
+  Contiene: el proyecto de pruebas automatizadas (Page Object Model):
+    - pages/   : objetos de página (login, carrito, base, registro)
+    - tests/   : casos automatizados (test_login.py, test_basket.py)
+    - utils/   : configuración
+    - conftest.py, register_user.py, requirements.txt, pytest.ini, README.md
+  Nota: no se incluye el entorno virtual (venv); se recrea con 'pip install -r requirements.txt'.
+
+ANEXO D — Evidencias de ejecución
+  Carpeta: Anexo_D_Evidencias/
+  Contiene: 13 capturas de pantalla (una por caso) y el reporte HTML de pytest (report.html).
+  Nomenclatura de capturas:
+    OK_...     = caso aprobado
+    XFAIL_...  = fallo esperado documentado (defecto DEF-LOG-005)
+
+Resultado de la ejecución (17/10/2026): 12 casos aprobados, 1 fallo esperado (DEF-LOG-005).

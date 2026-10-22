@@ -1,0 +1,42 @@
+# Mantis Bug Tracker para la gestión de defectos del proyecto QA.
+#
+# Uso:
+#   docker compose up -d        (desde esta carpeta)
+#   Luego abre: http://localhost:8989/admin/install.php
+#   En el instalador, deja los valores por defecto y pulsa "Install/Upgrade Database".
+#   (Ignora el aviso "Config File Exists but Database does not" y continúa.)
+#   Entra con usuario: administrator  /  contraseña: root
+#   Primero crea tu propio usuario administrador y luego deshabilita el 'administrator'.
+#
+# Imagen: okainov/mantisbt (comunidad) + MySQL 5.7.
+services:
+  web:
+    image: okainov/mantisbt:latest
+    container_name: mantis_web
+    ports:
+      - "8989:80"
+    environment:
+      - MANTIS_ENABLE_ADMIN=1
+      # Mantis exige un salt de al menos 16 caracteres (requisito de seguridad).
+      - MASTER_SALT=qaJuiceShop2026_ClaveLargaDeSalt_9f3b7c1a
+      - EMAIL_WEBMASTER=webmaster@localhost
+      - EMAIL_FROM=webmaster@localhost
+      - EMAIL_RETURN_PATH=webmaster@localhost
+    volumes:
+      # Config extra: desactiva el correo para poder fijar contraseñas sin email.
+      - ./config_inc_addon.php:/var/www/html/config/config_inc_addon.php
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: mysql:5.7
+    container_name: mantis_db
+    volumes:
+      - ./db_data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=bugtracker
+      - MYSQL_USER=mantis
+      - MYSQL_PASSWORD=mantis
+    command: ['mysqld', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci']
