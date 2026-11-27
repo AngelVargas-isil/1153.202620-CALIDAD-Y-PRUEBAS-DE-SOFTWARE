@@ -9,20 +9,36 @@ class StorePage(BasePage):
     """Página principal con el catálogo de productos."""
     ADD_TO_BASKET_BTNS = (By.CSS_SELECTOR, "button.btn-basket")
     BASKET_NAV = (By.CSS_SELECTOR, "button[aria-label='Show the shopping cart']")
+    SNACKBAR = (By.CSS_SELECTOR, "simple-snack-bar, mat-snack-bar-container")
 
     def open(self):
         self.go_to("/#/search")
         self.dismiss_overlays()
         return self
 
+    def _wait_add_confirmation(self):
+        """Espera la confirmación de 'agregado al carrito' para que los clics
+        consecutivos sobre el mismo producto se registren correctamente."""
+        try:
+            # esperar a que aparezca el mensaje de confirmación (snackbar)...
+            self.wait.until(lambda d: d.find_elements(*self.SNACKBAR))
+            # ...y a que desaparezca, para dejar la UI estable
+            end = time.time() + 6
+            while time.time() < end and self.driver.find_elements(*self.SNACKBAR):
+                time.sleep(0.3)
+        except Exception:
+            time.sleep(1.2)  # respaldo si no se detecta el snackbar
+
     def add_first_product(self):
         """Agrega el primer producto visible al carrito."""
         self.wait.until(lambda d: len(d.find_elements(*self.ADD_TO_BASKET_BTNS)) > 0)
         self.driver.find_elements(*self.ADD_TO_BASKET_BTNS)[0].click()
+        self._wait_add_confirmation()
 
     def add_product_by_index(self, index):
         self.wait.until(lambda d: len(d.find_elements(*self.ADD_TO_BASKET_BTNS)) > index)
         self.driver.find_elements(*self.ADD_TO_BASKET_BTNS)[index].click()
+        self._wait_add_confirmation()
 
     def open_basket(self):
         self.click(self.BASKET_NAV)

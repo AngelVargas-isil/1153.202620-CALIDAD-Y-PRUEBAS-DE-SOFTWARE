@@ -7,7 +7,31 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 
-from utils.config import HEADLESS, SCREENSHOT_DIR
+from utils.config import HEADLESS, SCREENSHOT_DIR, TEST_EMAIL, TEST_PASSWORD, SECURITY_ANSWER
+
+
+@pytest.fixture(scope="session", autouse=True)
+def ensure_test_user():
+    """Garantiza que el usuario de prueba exista antes de correr la suite.
+
+    Juice Shop reinicia su base de datos en cada 'npm start', por lo que el usuario
+    registrado se pierde al reiniciar la app. Este fixture lo vuelve a crear de forma
+    automática (si ya existe, el intento simplemente se ignora)."""
+    from pages.register_page import RegisterPage
+    from pages.login_page import LoginPage
+    options = Options()
+    options.add_argument("--headless=new")
+    options.add_argument("--window-size=1366,900")
+    options.add_argument("--disable-gpu")
+    options.add_argument("--no-sandbox")
+    drv = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+    try:
+        RegisterPage(drv).open().register(TEST_EMAIL, TEST_PASSWORD, SECURITY_ANSWER)
+    except Exception:
+        pass  # el usuario probablemente ya existía; no es un problema
+    finally:
+        drv.quit()
+    yield
 
 
 @pytest.fixture

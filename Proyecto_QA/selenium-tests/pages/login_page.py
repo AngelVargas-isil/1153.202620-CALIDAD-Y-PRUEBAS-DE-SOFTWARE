@@ -9,6 +9,7 @@ class LoginPage(BasePage):
     EMAIL = (By.ID, "email")
     PASSWORD = (By.ID, "password")
     LOGIN_BTN = (By.ID, "loginButton")
+    REMEMBER_ME = (By.ID, "rememberMe")
     ERROR_MSG = (By.CSS_SELECTOR, ".error")
     # Menú de cuenta (indica sesión iniciada / permite cerrar sesión)
     ACCOUNT_MENU = (By.ID, "navbarAccount")
@@ -42,6 +43,10 @@ class LoginPage(BasePage):
     def logout(self):
         self.click(self.ACCOUNT_MENU)
         self.click(self.LOGOUT_BTN)
+
+    def check_remember_me(self):
+        """Marca el checkbox 'Mantener sesión' (usa js_click por ser mat-checkbox)."""
+        self.js_click(self.REMEMBER_ME)
 
     def login_button_enabled(self):
         return self.find(self.LOGIN_BTN).is_enabled()

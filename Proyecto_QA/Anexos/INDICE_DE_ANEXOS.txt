@@ -3,9 +3,10 @@ Proyecto de Calidad y Pruebas de Software — OWASP Juice Shop (módulos Login y
 ========================================================================================
 
 ANEXO A — Documentación de pruebas ISO/IEC/IEEE 29119-3
-  Archivo: ../Anexo_A_Plantilla_29119_Login_Carrito.docx
-  Contiene: Plan de pruebas, diseño, casos de prueba (TC-LOG-001..006 y TC-CAR-001..007),
-  procedimiento, registro de ejecución (Test Execution Log) e informe resumen.
+  Archivos: Anexo_A_Plantilla_29119_Login_Carrito.docx / .pdf
+  Contiene: Plan de pruebas, diseño, los 17 casos de prueba (TC-LOG-001..007 y
+  TC-CAR-001..010), procedimiento, registro de ejecución (Test Execution Log) e
+  informe resumen, con el resultado observado y el estado de cada caso.
 
 ANEXO B — Reporte de defectos (Mantis)
   Archivo: Anexo_B_Defectos_Mantis.csv
@@ -13,18 +14,20 @@ ANEXO B — Reporte de defectos (Mantis)
 
 ANEXO C — Código de automatización (Selenium + pytest)
   Carpeta: Anexo_C_Codigo_Selenium/
-  Contiene: el proyecto de pruebas automatizadas (Page Object Model):
+  Contiene: el proyecto de pruebas automatizadas (patrón Page Object Model):
     - pages/   : objetos de página (login, carrito, base, registro)
-    - tests/   : casos automatizados (test_login.py, test_basket.py)
+    - tests/   : casos automatizados (test_login.py, test_basket.py, test_complementarias.py)
     - utils/   : configuración
     - conftest.py, register_user.py, requirements.txt, pytest.ini, README.md
   Nota: no se incluye el entorno virtual (venv); se recrea con 'pip install -r requirements.txt'.
 
 ANEXO D — Evidencias de ejecución
   Carpeta: Anexo_D_Evidencias/
-  Contiene: 13 capturas de pantalla (una por caso) y el reporte HTML de pytest (report.html).
+  Contiene: 17 capturas de pantalla (una por caso), la captura del defecto en Mantis
+  (Reporte_Mantis.png) y el reporte HTML de pytest (report.html).
   Nomenclatura de capturas:
     OK_...     = caso aprobado
     XFAIL_...  = fallo esperado documentado (defecto DEF-LOG-005)
 
-Resultado de la ejecución (17/10/2026): 12 casos aprobados, 1 fallo esperado (DEF-LOG-005).
+Resultado de la ejecución (final, 15/11/2026): 16 casos aprobados y 1 fallo esperado
+documentado (DEF-LOG-005), sobre 17 casos. Cobertura de ejecución: 100%.

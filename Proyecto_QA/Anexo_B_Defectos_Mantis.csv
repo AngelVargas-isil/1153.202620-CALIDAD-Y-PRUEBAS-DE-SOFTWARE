@@ -1,2 +1,0 @@
-﻿Id.,Proyecto,Informador,Asignada a,Prioridad,Gravedad,Reproducibilidad,Versión del producto,Categoría,Fecha de envío,SO,Versión de SO,Plataforma,Visibilidad,Actualizada,Resumen,Estado,Resolución,Resuelta en versión
-0000001,Juice Shop - QA,administrator,Des,baja,menor,siempre,,Login,2026-10-17,,,,público,2026-10-17,DEF-LOG-005: El login no valida el formato del correo electrónico,asignada,abierta,
